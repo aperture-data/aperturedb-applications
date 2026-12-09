@@ -45,8 +45,7 @@ existing database: converted built-in categories have names such as `Image`,
 dedicated application database, use the native `RenameClass` command to align
 those categories with the configured names, or reingest through the updated
 loaders. Shared databases need an application-specific export/reingestion plan.
-Regenerate connection CSVs and cached identifiers against the native schema;
-old `_Image@...`/`_Descriptor@...` headers do not identify native categories.
+Regenerate connection CSVs and cached identifiers against the native schema.
 
 ## Notebook checks
 
