@@ -164,3 +164,4 @@ cython_debug/
 error.*.log
 notebooks/semantic_search/output.json
 notebooks/semantic_search/config.py
+.DS_Store

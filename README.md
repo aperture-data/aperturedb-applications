@@ -1,5 +1,21 @@
 # aperturedb-applications
-Public repo for demos and applications using ApertureDB
+Public repo for tutorials and applications using ApertureDB. The notebooks are
+published at [docs.aperturedata.io](https://docs.aperturedata.io).
+
+| Path | Contents |
+| --- | --- |
+| `notebooks/QuickStart.ipynb`, `notebooks/simple`, `notebooks/ingestion`, `notebooks/query_languages` | Cookbook tutorials |
+| `notebooks/semantic_search` | Semantic search and RAG with LangChain |
+| `images`, `images.adb.csv`, `ingredients.csv`, `notebooks/simple/data` | Cookbook dataset |
+| `scripts` | Cookbook dataset loaders |
+| `tests` | Notebook checks |
+
+## Cookbook dataset
+
+The Cookbook dataset contains food images, a cooking video, and recipe metadata.
+Notebooks download its files from this repository at the `0.3.0` tag and verify
+them by SHA-256 where noted. Changing a data file requires a new tag in those
+URLs.
 
 ## Versioning
 
@@ -14,8 +30,9 @@ Develop and pull request builds validate the image without publishing it.
 
 ## Server compatibility
 
-The semantic search notebooks install `aperturedb[langchain]>=1.0.3,<2` from PyPI
-for use with ApertureDB server 1.0.
+The Cookbook notebooks install `aperturedb>=1.0.3,<2` and the semantic search
+notebooks install `aperturedb[langchain]>=1.0.3,<2` from PyPI for use with
+ApertureDB server 1.0.
 Media additions use explicit application classes. Descriptor search spaces use
 descriptor classes with native vector indexes.
 
@@ -31,9 +48,27 @@ loaders. Shared databases need an application-specific export/reingestion plan.
 Regenerate connection CSVs and cached identifiers against the native schema;
 old `_Image@...`/`_Descriptor@...` headers do not identify native categories.
 
-## Native query regression checks
+## Notebook checks
 
-Install the SDK LangChain extra and pytest, then set `APERTUREDB_TEST_PORT` to an
-isolated local server 1.0 and run `python -m pytest tests`. The checks execute
-each notebook's real store constructor and metadata previews with deterministic
-local embeddings; no LLM, Cohere or crawler requests are made.
+Both checks need an empty, disposable local server 1.0 instance.
+
+Run all 23 Cookbook notebooks:
+
+```bash
+python -m pip install 'aperturedb>=1.0.3,<2' ipython pandas pillow requests rdflib pypdf
+python tests/run_notebooks.py --port 55555
+```
+
+You can select notebooks by name, set `APERTUREDB_JSON` instead of `--port`, and
+keep cell logs with `--log-dir`. The runner executes the notebook queries and
+cleanup cells unchanged, maps downloads to tracked files, and replaces embedding
+providers with deterministic vectors. It downloads no model weights or network
+assets and checks query compatibility rather than model relevance. PDF extraction
+uses pypdf; `--pdf-text-fixture PATH` can instead supply text extracted locally
+from the tracked ButterChicken.pdf fixture.
+
+Check the semantic search notebooks: install the SDK LangChain extra and pytest,
+then set `APERTUREDB_TEST_PORT` to the server's port and run
+`python -m pytest tests`. The checks execute each notebook's real store
+constructor and metadata previews with deterministic local embeddings; no LLM,
+Cohere or crawler requests are made.
