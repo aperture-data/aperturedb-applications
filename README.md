@@ -30,8 +30,9 @@ Develop and pull request builds validate the image without publishing it.
 
 ## Server compatibility
 
-The Cookbook notebooks install `aperturedb>=1.0.3,<2` and the semantic search
-notebooks install `aperturedb[langchain]>=1.0.3,<2` from PyPI for use with
+The Cookbook notebooks install `aperturedb>=1.0.3,<2`, except `Regions`, which
+needs `aperturedb>=1.0.4,<2` for `region_iou`. The semantic search notebooks
+install `aperturedb[langchain]>=1.0.3,<2`. All install from PyPI for use with
 ApertureDB server 1.0.
 Media additions use explicit application classes. Descriptor search spaces use
 descriptor classes with native vector indexes.
@@ -54,7 +55,7 @@ Both checks need an empty, disposable local server 1.0 instance.
 Run all 23 Cookbook notebooks:
 
 ```bash
-python -m pip install 'aperturedb>=1.0.3,<2' ipython pandas pillow requests rdflib pypdf
+python -m pip install 'aperturedb>=1.0.4,<2' ipython pandas pillow requests rdflib pypdf
 python tests/run_notebooks.py --port 55555
 ```
 
