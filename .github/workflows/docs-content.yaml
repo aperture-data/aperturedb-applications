@@ -51,6 +51,9 @@ jobs:
           username: aperturedata
           password: ${{ secrets.DOCKERHUB }}
       - uses: docker/build-push-action@v6
+        env:
+          # No build record artifact: nothing reads it.
+          DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
           file: docs-content/Dockerfile
