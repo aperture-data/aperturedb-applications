@@ -17,6 +17,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           lfs: true
+      - name: Check notebook SDK requirements
+        run: |
+          python3 -m unittest discover -s tests -p test_sdk_requirements.py
+          curl --fail --silent --show-error --retry 3 \
+            https://raw.githubusercontent.com/aperture-data/aperturedb-python/main/VERSION \
+            -o "$RUNNER_TEMP/sdk-version"
+          python3 scripts/sync_sdk_requirements.py --check --sdk-source "$RUNNER_TEMP/sdk-version"
       - name: Read release version
         id: version
         shell: bash

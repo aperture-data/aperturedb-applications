@@ -28,12 +28,21 @@ commit; an existing tag on another commit requires a version bump.
 The release version is embedded in the image for GitHub source and Colab links.
 Develop and pull request builds validate the image without publishing it.
 
+Before a release, run `python3 scripts/sync_sdk_requirements.py` from this
+repository. It reads the three-part SDK version (`X.Y.Z`) from
+`../aperturedb-python/VERSION`. Use `--sdk-source PATH` to select another SDK
+`VERSION` file. Commit any changes to the README and notebooks. Before tagging,
+the release workflow checks the requirements against the root `VERSION` file
+on the SDK's `main` branch.
+
 ## Server compatibility
 
-The Cookbook notebooks install `aperturedb>=1.0.3,<2`, except `Regions`, which
-needs `aperturedb>=1.0.4,<2` for `region_iou`. The semantic search notebooks
+The Cookbook notebooks install `aperturedb>=1.0.3,<2`. The semantic search notebooks
 install `aperturedb[langchain]>=1.0.3,<2`. All install from PyPI for use with
-ApertureDB server 1.0.
+ApertureDB server 1.0. Upgrade existing SDK installations before running Regions
+so the installed client provides `aperturedb.Polygons.region_iou`. Restart the
+kernel if it already imported an older client.
+
 Media additions use explicit application classes. Descriptor search spaces use
 descriptor classes with native vector indexes.
 
@@ -55,7 +64,8 @@ Both checks need an empty, disposable local server 1.0 instance.
 Run all 23 Cookbook notebooks:
 
 ```bash
-python -m pip install 'aperturedb>=1.0.4,<2' ipython pandas pillow requests rdflib pypdf
+python -m pip install --upgrade 'aperturedb>=1.0.3,<2'
+python -m pip install ipython pandas pillow requests rdflib pypdf
 python tests/run_notebooks.py --port 55555
 ```
 
