@@ -39,9 +39,9 @@ on the SDK's `main` branch.
 
 The Cookbook notebooks install `aperturedb>=1.0.3,<2`. The semantic search notebooks
 install `aperturedb[langchain]>=1.0.3,<2`. All install from PyPI for use with
-ApertureDB server 1.0. Upgrade existing SDK installations before running Regions
-so the installed client provides `aperturedb.Polygons.region_iou`. Restart the
-kernel if it already imported an older client.
+ApertureDB server 1.0. Run the upgrade in the notebook's install cell even if
+you already have the SDK installed. Restart the kernel if it already imported
+an older client.
 
 Media additions use explicit application classes. Descriptor search spaces use
 descriptor classes with native vector indexes.
