@@ -9,6 +9,7 @@ from uuid import uuid4
 import pytest
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
+from aperturedb.CommonLibrary import execute_query
 from aperturedb.Connector import Connector
 from aperturedb.LangChain import ApertureDB
 
@@ -30,10 +31,12 @@ def test_notebook_vectorstore_and_native_previews(name):
         pytest.skip('Set APERTUREDB_TEST_PORT to a disposable native server 1.0')
     client = Connector(host='127.0.0.1', port=int(os.environ['APERTUREDB_TEST_PORT']),
                        user='admin', password='admin', use_ssl=False)
-    assert client.hello_version == 2
     descriptor_class = 'ApplicationNotebook' + uuid4().hex
     store = None
     try:
+        response, _ = client.query([{"GetStatus": {}}])
+        assert response.header == {"version": 3, "status": 200, "outcome": "applied"}
+        assert response[0]["GetStatus"]["status"] == 0
         namespace = dict(embeddings=LocalEmbeddings(), embeddings_dim=1024,
                          DESCRIPTOR_CLASS=descriptor_class,
                          args=SimpleNamespace(descriptorset=descriptor_class))
@@ -62,8 +65,7 @@ def test_notebook_vectorstore_and_native_previews(name):
                 if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'query' for t in node.targets):
                     if isinstance(node.value, ast.List):
                         query = eval(compile(ast.Expression(node.value), name, 'eval'), namespace)
-                        response, _ = client.query(query)
-                        assert response[0]['FindDescriptor']['status'] == 0, response
+                        _, response, _ = execute_query(client, query, raise_on_error=True)
                         assert response[0]['FindDescriptor']['returned'] == 2
             code = ast.unparse(tree)
             if 'list_vectorstores' in code:
