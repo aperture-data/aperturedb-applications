@@ -48,13 +48,13 @@ descriptor classes with native vector indexes.
 
 ## Existing data and generated files
 
-These applications target server 1.0. Updating code does not rename stored
-application classes. Inspect `GetSchema` (`nodes` and `edges`) before reusing an
-existing database: converted built-in categories have names such as `Image`,
-`Video` and `Blob`, while these examples use explicit application classes. On a
-dedicated application database, use the native `RenameClass` command to align
-those categories with the configured names, or reingest through the updated
-loaders. Shared databases need an application-specific export/reingestion plan.
+These applications target server 1.0. Check the nodes and edges in
+`GetSchema` before reusing a converted database. Classes such as
+`Image`, `Video` and `Blob` may have different names from the classes configured
+in the application. On a dedicated database, use the corresponding update
+command with only `with_class` and `new_class` to rename a whole class.
+Choose an unused destination name to preserve IDs and index definitions.
+On a shared database, plan an application-specific export and reingestion.
 Regenerate connection CSVs and cached identifiers against the native schema.
 
 ## Notebook checks
